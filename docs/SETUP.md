@@ -2,31 +2,56 @@
 
 ## Current status
 
-The repository foundation exists, but the Android Gradle project has not yet been generated. Follow this guide after the Android project is added.
+The Android project shell is initialized in `android/`. It uses Kotlin, Jetpack Compose, and a single application module. The UI foundation is not yet connected to a real WireGuard tunnel.
 
 ## Required tools
 
 - Android Studio stable channel.
-- A supported JDK bundled/recommended by the selected Android Gradle Plugin.
-- Android SDK platform and build tools required by the project.
+- JDK 17.
+- Android SDK Platform 36 and matching build tools.
+- Gradle 8.13 (the CI workflow installs this version directly).
 - Git.
-- Optional: Ubuntu LTS VPS for server testing.
+- Optional: Ubuntu LTS VPS for later WireGuard server testing.
 
-Record exact Android Gradle Plugin, Gradle, Kotlin, compileSdk, targetSdk, and minSdk versions in the project once selected. Do not copy unverified version numbers from old tutorials.
+The project currently pins Android Gradle Plugin 8.13.2, Kotlin 2.2.20, Compose BOM 2026.11.01, and Java 17. These are fixed versions, not dynamic version ranges.
 
-## Clone
+## Clone and open
 
 ```bash
 git clone https://github.com/Abusaeed-bd/MilkyWay-VPN.git
 cd MilkyWay-VPN
 ```
 
-## Android project (pending M1)
+Open the `android/` directory in Android Studio and allow Gradle sync to complete.
 
-1. Open the `android/` project in Android Studio once it exists.
-2. Allow Gradle sync to complete.
-3. Build and run the app on an emulator or physical device.
-4. Keep local secrets and real WireGuard configs outside the repository.
+## Build from a terminal
+
+The repository currently uses a directly installed Gradle 8.13 in CI and does not yet commit Gradle Wrapper scripts. If Gradle 8.13 is installed locally:
+
+```bash
+cd android
+gradle test
+gradle assembleDebug
+```
+
+To generate a Gradle Wrapper locally after installing Gradle 8.13:
+
+```bash
+gradle wrapper --gradle-version 8.13
+```
+
+Review and commit the generated `gradlew`, `gradlew.bat`, and `gradle/wrapper/` files before switching CI to wrapper-based builds.
+
+## App status
+
+- Home, Servers, and Settings Compose screens are present.
+- The Connect button does not fake a connected state.
+- No server endpoint, client profile, or private key is included.
+- WireGuard integration, VPN permission flow, foreground service, and real traffic statistics are future implementation work.
+
+## Secrets
+
+Keep local secrets and real WireGuard configs outside the repository. Never commit private keys, credentials, APK signing material, or real client profiles.
 
 ## Server testing (pending M2)
 
@@ -37,9 +62,4 @@ Use [server/README.md](../server/README.md). Do not deploy scripts to a producti
 - Work directly on `main` for this initial solo workflow, using small, descriptive commits.
 - Keep commits focused and buildable.
 - Run available tests before pushing.
-- Never commit keys, credentials, APK signing material, or real client profiles.
 - Describe test results and any security implications in PRs.
-
-## Build
-
-A reproducible Android build command will be documented here when the Gradle wrapper and app module are committed.
