@@ -4,7 +4,7 @@
 
 MilkyWay VPN is an open-source project to build a lightweight Android application that connects to a privately operated WireGuard VPN server. The first milestone is a reliable personal-use MVP—not a commercial VPN network.
 
-> **Status:** Project foundation / pre-MVP. No working Android client or production VPN server is included yet.
+> **Status:** M1 Android app foundation in progress. The initial Compose UI shell is committed; WireGuard tunnel integration and a production VPN server are not available yet.
 
 ## Project goals
 
@@ -28,7 +28,7 @@ Out of scope initially: subscriptions, payments, user accounts, public server li
 ## Repository layout
 
 ```text
-android/       Android application (planned)
+android/       Kotlin + Jetpack Compose Android application
 server/        Self-hosted WireGuard server guidance and scripts
 docs/          Requirements, architecture, setup, security, roadmap
 .github/       Issue/PR templates and CI workflows
@@ -36,7 +36,7 @@ docs/          Requirements, architecture, setup, security, roadmap
 
 ## Getting started
 
-The Android project is not initialized yet. See:
+The Android project shell is initialized. Open `android/` in Android Studio; see:
 
 - [Developer setup](docs/SETUP.md)
 - [Software requirements](docs/SRS.md)
@@ -44,6 +44,12 @@ The Android project is not initialized yet. See:
 - [Roadmap](docs/ROADMAP.md)
 - [Security policy](docs/SECURITY.md)
 - [Server notes](server/README.md)
+
+## Current Android UI foundation
+
+The first app shell includes the Home, Servers, and Settings screens in the approved dark-cosmic visual direction. The Connect action intentionally reports that setup is pending; it does not simulate a VPN connection or invent traffic metrics. The server screen shows one unconfigured private WireGuard server rather than fictional global locations.
+
+The current app uses a starter vector brand mark. The final selected Galaxy logo artwork is the visual reference and will be added as production-ready launcher and in-app assets in the branding pass.
 
 ## Development principles
 
