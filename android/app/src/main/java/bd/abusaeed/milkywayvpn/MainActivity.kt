@@ -18,12 +18,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,7 +30,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.ShieldMoon
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.AlertDialog
@@ -50,13 +46,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -93,17 +87,15 @@ private fun MilkyWayApp() {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(
-                            bottom = WindowInsets.navigationBars.asPaddingValues()
-                                .calculateBottomPadding()
-                        )
+                        .padding(0.dp)
                 ) {
-                    when (selectedTab) {
-                        AppTab.HOME -> HomeScreen(onConnect = { showSetupDialog = true }, onServers = { selectedTab = AppTab.SERVERS })
-                        AppTab.SERVERS -> ServersScreen()
-                        AppTab.SETTINGS -> SettingsScreen()
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                        when (selectedTab) {
+                            AppTab.HOME -> HomeScreen(onConnect = { showSetupDialog = true }, onServers = { selectedTab = AppTab.SERVERS })
+                            AppTab.SERVERS -> ServersScreen()
+                            AppTab.SETTINGS -> SettingsScreen()
+                        }
                     }
-                    Spacer(Modifier.weight(1f, fill = false))
                     BottomNavigation(selectedTab = selectedTab, onSelect = { selectedTab = it })
                 }
                 if (showSetupDialog) {
@@ -206,7 +198,7 @@ private fun BrandMark() {
             .border(1.dp, Cyan.copy(alpha = .25f), RoundedCornerShape(14.dp)),
         contentAlignment = Alignment.Center
     ) {
-        Icon(Icons.Outlined.ShieldMoon, contentDescription = "MilkyWay VPN", tint = Cyan, modifier = Modifier.size(27.dp))
+        Icon(Icons.Outlined.Shield, contentDescription = "MilkyWay VPN", tint = Cyan, modifier = Modifier.size(27.dp))
     }
 }
 
