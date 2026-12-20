@@ -4,14 +4,21 @@
     android:height="128dp"
     android:viewportWidth="128"
     android:viewportHeight="128">
-    <path android:fillColor="#071126" android:pathData="M0,0h128v128h-128z" />
-    <path android:fillColor="#10143B" android:pathData="M0,0h128v128h-128z" />
-    <path android:fillColor="#00000000" android:strokeColor="#2458B8" android:strokeWidth="1.5" android:pathData="M12,2h104a10,10 0,0 1,10 10v104a10,10 0,0 1,-10 10h-104a10,10 0,0 1,-10 -10v-104a10,10 0,0 1,10 -10z" />
-    <path android:fillColor="#00000000" android:strokeColor="#8B5CF6" android:strokeWidth="2" android:pathData="M20,62 C28,23 85,13 111,38 C91,20 54,29 39,57 C29,75 48,89 67,78 C83,69 91,51 108,47" />
-    <path android:fillColor="#00000000" android:strokeColor="#22D3EE" android:strokeWidth="3" android:pathData="M16,75 C34,102 82,97 111,65" />
-    <path android:fillColor="#F8FAFC" android:pathData="M64,24a2,2 0,1 0,0.1 0z M27,38a1.4,1.4 0,1 0,0.1 0z M99,26a1.6,1.6 0,1 0,0.1 0z M89,87a1.2,1.2 0,1 0,0.1 0z" />
-    <path android:fillColor="#22D3EE" android:pathData="M17,52l2.2,6.8 6.8,2.2 -6.8,2.2 -2.2,6.8 -2.2,-6.8 -6.8,-2.2 6.8,-2.2z" />
-    <path android:fillColor="#A78BFA" android:pathData="M108,87l1.8,5.2 5.2,1.8 -5.2,1.8 -1.8,5.2 -1.8,-5.2 -5.2,-1.8 5.2,-1.8z" />
-    <path android:fillColor="#22D3EE" android:pathData="M26,107h76v2h-76z" />
-    <path android:fillColor="#F8FAFC" android:pathData="M31,113h66v8h-66z" />
+    <path android:fillColor="#060B1D" android:pathData="M0,0h128v128h-128z" />
+    <path android:fillColor="#0B1230" android:pathData="M0,0h128v128h-128z" />
+    <path android:fillColor="#00000000" android:strokeColor="#1D4ED8" android:strokeAlpha="0.45" android:strokeWidth="1.5" android:pathData="M12,1h104a11,11 0,0 1,11 11v104a11,11 0,0 1,-11 11h-104a11,11 0,0 1,-11 -11v-104a11,11 0,0 1,11 -11z" />
+    <!-- Spiral galaxy arms -->
+    <path android:fillColor="#00000000" android:strokeColor="#2563EB" android:strokeAlpha="0.9" android:strokeWidth="7" android:strokeLineCap="round" android:pathData="M31,54 C38,26 77,16 97,32 C115,47 98,67 78,70 C60,74 48,59 58,47 C66,37 84,39 88,48" />
+    <path android:fillColor="#00000000" android:strokeColor="#7C3AED" android:strokeAlpha="0.95" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M25,58 C35,86 77,88 96,65 C111,47 93,29 76,34 C62,38 59,52 68,57" />
+    <path android:fillColor="#00000000" android:strokeColor="#22D3EE" android:strokeAlpha="0.9" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M22,66 C35,92 76,99 105,75" />
+    <path android:fillColor="#FDE68A" android:pathData="M68,43a7,7 0,1 0,0.1 0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M68,47a3,3 0,1 0,0.1 0z" />
+    <!-- Stars -->
+    <path android:fillColor="#22D3EE" android:pathData="M19,26l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2z" />
+    <path android:fillColor="#F8FAFC" android:pathData="M105,18l1.5,4.5 4.5,1.5 -4.5,1.5 -1.5,4.5 -1.5,-4.5 -4.5,-1.5 4.5,-1.5z" />
+    <path android:fillColor="#A78BFA" android:pathData="M107,59l1.5,4 4,1.5 -4,1.5 -1.5,4 -1.5,-4 -4,-1.5 4,-1.5z" />
+    <!-- Earth horizon -->
+    <path android:fillColor="#081A3C" android:pathData="M0,104 C29,91 51,94 69,99 C91,105 108,98 128,91 L128,128 L0,128z" />
+    <path android:fillColor="#00000000" android:strokeColor="#22D3EE" android:strokeWidth="2.8" android:strokeLineCap="round" android:pathData="M0,105 C31,91 53,94 73,100 C93,106 110,98 128,92" />
+    <path android:fillColor="#00000000" android:strokeColor="#7C3AED" android:strokeAlpha="0.8" android:strokeWidth="1.2" android:pathData="M0,112 C34,99 54,101 76,106 C96,111 112,104 128,99" />
 </vector>
