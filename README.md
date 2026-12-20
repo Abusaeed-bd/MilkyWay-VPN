@@ -47,7 +47,7 @@ The Android project shell is initialized. Open `android/` in Android Studio; see
 
 ## Current Android UI foundation
 
-The first app shell includes the Home, Servers, and Settings screens in the approved dark-cosmic visual direction. The official WireGuard Android tunnel library is now included as the userspace backend dependency; profile import and real tunnel controls remain the next implementation step. The Connect action intentionally reports that setup is pending; it does not simulate a VPN connection or invent traffic metrics. The server screen shows one unconfigured private WireGuard server rather than fictional global locations.
+The first app shell includes the Home, Servers, and Settings screens in the approved dark-cosmic visual direction. The official WireGuard Android tunnel library is now included as the userspace backend dependency; profile import and real tunnel controls remain the next implementation step. The app can import and validate a user-provided WireGuard profile, request Android VPN permission, and ask the official backend to connect or disconnect. It only shows a connected state after the backend confirms the tunnel is up. A profile import alone does not prove server reachability or a successful handshake. The server screen shows one unconfigured private WireGuard server rather than fictional global locations.
 
 The selected Galaxy + Shield logo artwork is now included as the canonical app drawable and launcher icon source. It is also shown in the Settings / About area and used by the Android 12+ splash screen. The Connect action remains intentionally inactive until a real WireGuard profile and tunnel are configured.
 

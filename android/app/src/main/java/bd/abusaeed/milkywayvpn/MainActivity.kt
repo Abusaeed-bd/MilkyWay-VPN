@@ -173,7 +173,7 @@ private fun MilkyWayApp() {
                                     selectedTab = AppTab.SERVERS
                                 }
                             )
-                            AppTab.SERVERS -> ServersScreen()
+                            AppTab.SERVERS -> ServersScreen(profileReady = profileReady)
                             AppTab.SETTINGS -> SettingsScreen(
                                 profileReady = profileReady,
                                 connectionStatus = connectionStatus,
@@ -378,7 +378,7 @@ private fun MetricCard(title: String, value: String, unit: String, modifier: Mod
 }
 
 @Composable
-private fun ServersScreen() {
+private fun ServersScreen(profileReady: Boolean) {
     Column(Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 20.dp)) {
         Text("Servers", color = White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
         Text("Your private encrypted gateway", color = Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 5.dp, bottom = 22.dp))
@@ -391,7 +391,7 @@ private fun ServersScreen() {
             Spacer(Modifier.width(13.dp))
             Column(Modifier.weight(1f)) {
                 Text("Private WireGuard server", color = White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                Text("Not configured", color = Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
+                Text(if (profileReady) "Profile imported; handshake not yet verified" else "Not configured", color = Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
             }
             Text("PENDING", color = Color(0xFFFBBF24), fontSize = 9.sp, fontWeight = FontWeight.Bold)
         }
@@ -410,10 +410,10 @@ private fun SettingsScreen(profileReady: Boolean, connectionStatus: String, onIm
     Column(Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 20.dp)) {
         Text("Settings", color = White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
         Text("Privacy and application preferences", color = Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 5.dp, bottom = 22.dp))
-        SettingsRow(Icons.Outlined.Shield, "VPN protocol", "WireGuard (planned)")
-        SettingsRow(Icons.Outlined.Speed, "Connection profile", "Not configured")
-        SettingsRow(Icons.Outlined.Tune, "Security options", "Available after tunnel integration")
-        SettingsRow(Icons.Outlined.Shield, "WireGuard profile", if (profileReady) "Imported in private app storage" else "Not imported")
+        SettingsRow(Icons.Outlined.Shield, "VPN protocol", "Official WireGuard userspace backend")
+        SettingsRow(Icons.Outlined.Speed, "Connection profile", if (profileReady) "Imported; endpoint not yet verified" else "Not configured")
+        SettingsRow(Icons.Outlined.Tune, "Security options", "Leak protection and kill switch not yet verified")
+        SettingsRow(Icons.Outlined.Shield, "Profile storage", "App-private storage; never included in diagnostics")
         SettingsRow(Icons.Outlined.Settings, "Connection", connectionStatus)
         Button(
             onClick = onImportProfile,
