@@ -408,6 +408,25 @@ private fun SettingsScreen(onExportLogs: () -> Unit) {
             lineHeight = 18.sp,
             modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(Panel).padding(14.dp)
         )
+        Spacer(Modifier.height(18.dp))
+        Image(
+            painter = painterResource(R.drawable.milkyway_logo),
+            contentDescription = "Official MilkyWay VPN Galaxy and Shield logo",
+            modifier = Modifier.fillMaxWidth().height(132.dp)
+        )
+        Text(
+            "MilkyWay VPN",
+            color = White,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
+        Text(
+            "Galaxy + Shield - Version 0.1.0",
+            color = Muted,
+            fontSize = 10.sp,
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 3.dp)
+        )
     }
 }
 

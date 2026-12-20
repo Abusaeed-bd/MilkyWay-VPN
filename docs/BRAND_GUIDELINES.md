@@ -31,4 +31,4 @@ The logo may communicate privacy and secure connectivity, but the UI must reflec
 
 ## Asset status
 
-The Android foundation currently contains a starter vector mark. The selected Galaxy + Planet logo artwork remains the approved visual reference; production launcher and in-app exports will be added in the branding asset pass.
+The approved user-supplied Galaxy + Shield artwork is integrated as `android/app/src/main/res/drawable-nodpi/milkyway_logo.webp`. It is used by the launcher icon, Android 12+ splash screen, Home header mark, and Settings / About. Do not replace it with a generated vector or alternate concept.
