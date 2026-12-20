@@ -1,8 +1,11 @@
 package bd.abusaeed.milkywayvpn
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -30,17 +33,21 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -69,6 +76,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         window.statusBarColor = android.graphics.Color.rgb(6, 9, 17)
         window.navigationBarColor = android.graphics.Color.rgb(11, 15, 26)
+        AppLogger.initialize(applicationContext)
+        AppLogger.info(applicationContext, "MainActivity", "Application activity created")
         setContent { MilkyWayApp() }
     }
 }
@@ -79,6 +88,21 @@ private enum class AppTab { HOME, SERVERS, SETTINGS }
 private fun MilkyWayApp() {
     var selectedTab by remember { mutableStateOf(AppTab.HOME) }
     var showSetupDialog by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val exportLogs = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/plain")
+    ) { uri ->
+        if (uri != null) {
+            val exported = AppLogger.export(context, uri)
+            if (exported) {
+                AppLogger.info(context, "Diagnostics", "Diagnostic log exported by user")
+                Toast.makeText(context, "Diagnostic log exported", Toast.LENGTH_LONG).show()
+            } else {
+                AppLogger.error(context, "Diagnostics", "Diagnostic log export failed")
+                Toast.makeText(context, "Could not export diagnostic log", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
 
     MaterialTheme {
         Surface(
@@ -96,7 +120,7 @@ private fun MilkyWayApp() {
                         when (selectedTab) {
                             AppTab.HOME -> HomeScreen(onConnect = { showSetupDialog = true }, onServers = { selectedTab = AppTab.SERVERS })
                             AppTab.SERVERS -> ServersScreen()
-                            AppTab.SETTINGS -> SettingsScreen()
+                            AppTab.SETTINGS -> SettingsScreen(onExportLogs = { exportLogs.launch("milkyway-vpn-diagnostics.txt") })
                         }
                     }
                     BottomNavigation(selectedTab = selectedTab, onSelect = { selectedTab = it })
@@ -335,7 +359,7 @@ private fun ServersScreen() {
 }
 
 @Composable
-private fun SettingsScreen() {
+private fun SettingsScreen(onExportLogs: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 20.dp)) {
         Text("Settings", color = White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
         Text("Privacy and application preferences", color = Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 5.dp, bottom = 22.dp))
@@ -343,6 +367,24 @@ private fun SettingsScreen() {
         SettingsRow(Icons.Outlined.Speed, "Connection profile", "Not configured")
         SettingsRow(Icons.Outlined.Tune, "Security options", "Available after tunnel integration")
         SettingsRow(Icons.Outlined.Settings, "App version", "0.1.0 • Foundation build")
+        Spacer(Modifier.height(8.dp))
+        Button(
+            onClick = onExportLogs,
+            modifier = Modifier.fillMaxWidth().height(54.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF123344), contentColor = Cyan),
+            shape = RoundedCornerShape(15.dp)
+        ) {
+            Icon(Icons.Outlined.FileDownload, contentDescription = null)
+            Spacer(Modifier.width(10.dp))
+            Text("Export diagnostic log", fontWeight = FontWeight.SemiBold)
+        }
+        Text(
+            "Share this file with the developer when reporting a problem. Logs are stored privately on this device until you export them.",
+            color = Muted,
+            fontSize = 10.sp,
+            lineHeight = 16.sp,
+            modifier = Modifier.padding(top = 8.dp, bottom = 12.dp)
+        )
         Spacer(Modifier.height(18.dp))
         Text(
             "No kill switch, ad blocker, or auto-connect feature is enabled in this foundation build. These will be added only with working Android VPN behavior and tests.",
