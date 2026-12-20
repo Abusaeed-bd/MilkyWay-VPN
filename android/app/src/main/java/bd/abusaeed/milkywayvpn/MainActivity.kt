@@ -1,6 +1,8 @@
 package bd.abusaeed.milkywayvpn
 
 import android.os.Bundle
+import android.app.Activity
+import android.net.VpnService
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -38,14 +40,12 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
@@ -87,8 +87,40 @@ private enum class AppTab { HOME, SERVERS, SETTINGS }
 @Composable
 private fun MilkyWayApp() {
     var selectedTab by remember { mutableStateOf(AppTab.HOME) }
-    var showSetupDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val controller = remember(context) { WireGuardController(context) }
+    var profileReady by remember { mutableStateOf(controller.hasProfile()) }
+    var isConnected by remember { mutableStateOf(false) }
+    var connectionStatus by remember { mutableStateOf(if (profileReady) "Ready to connect" else "Setup required") }
+
+    val connectTunnel: () -> Unit = {
+        controller.connect { connected, message ->
+            isConnected = connected
+            connectionStatus = message
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        }
+    }
+    val vpnPermission = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            connectTunnel()
+        } else {
+            connectionStatus = "VPN permission not granted"
+            Toast.makeText(context, connectionStatus, Toast.LENGTH_LONG).show()
+        }
+    }
+    val profilePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            controller.importProfile(uri) { imported, message ->
+                profileReady = imported || controller.hasProfile()
+                connectionStatus = if (profileReady) "WireGuard profile ready" else message
+                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     val exportLogs = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/plain")
     ) { uri ->
@@ -119,9 +151,22 @@ private fun MilkyWayApp() {
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         when (selectedTab) {
                             AppTab.HOME -> HomeScreen(
+                                isConnected = isConnected,
+                                connectionStatus = connectionStatus,
                                 onConnect = {
-                                    AppLogger.info(context, "Home", "Connect tapped; VPN profile is not configured")
-                                    showSetupDialog = true
+                                    if (isConnected) {
+                                        controller.disconnect { disconnected, message ->
+                                            isConnected = !disconnected
+                                            connectionStatus = message
+                                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                                        }
+                                    } else if (!profileReady) {
+                                        profilePicker.launch(arrayOf("text/plain", "application/octet-stream"))
+                                    } else {
+                                        val permissionIntent = VpnService.prepare(context)
+                                        if (permissionIntent != null) vpnPermission.launch(permissionIntent)
+                                        else connectTunnel()
+                                    }
                                 },
                                 onServers = {
                                     AppLogger.info(context, "Navigation", "Opened Servers screen")
@@ -129,10 +174,15 @@ private fun MilkyWayApp() {
                                 }
                             )
                             AppTab.SERVERS -> ServersScreen()
-                            AppTab.SETTINGS -> SettingsScreen(onExportLogs = {
-                                AppLogger.info(context, "Diagnostics", "User requested diagnostic log export")
-                                exportLogs.launch("milkyway-vpn-diagnostics.txt")
-                            })
+                            AppTab.SETTINGS -> SettingsScreen(
+                                profileReady = profileReady,
+                                connectionStatus = connectionStatus,
+                                onImportProfile = { profilePicker.launch(arrayOf("text/plain", "application/octet-stream")) },
+                                onExportLogs = {
+                                    AppLogger.info(context, "Diagnostics", "User requested diagnostic log export")
+                                    exportLogs.launch("milkyway-vpn-diagnostics.txt")
+                                }
+                            )
                         }
                     }
                     BottomNavigation(selectedTab = selectedTab, onSelect = {
@@ -140,31 +190,13 @@ private fun MilkyWayApp() {
                         selectedTab = it
                     })
                 }
-                if (showSetupDialog) {
-                    AlertDialog(
-                        onDismissRequest = { showSetupDialog = false },
-                        containerColor = Panel,
-                        title = { Text("VPN setup required", color = White, fontWeight = FontWeight.Bold) },
-                        text = {
-                            Text(
-                                "The Android interface is ready, but a private WireGuard server profile has not been provisioned yet. No simulated connection will be shown.",
-                                color = Muted
-                            )
-                        },
-                        confirmButton = {
-                            TextButton(onClick = { showSetupDialog = false }) {
-                                Text("Got it", color = Cyan)
-                            }
-                        }
-                    )
-                }
             }
         }
     }
 }
 
 @Composable
-private fun HomeScreen(onConnect: () -> Unit, onServers: () -> Unit) {
+private fun HomeScreen(isConnected: Boolean, connectionStatus: String, onConnect: () -> Unit, onServers: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -206,12 +238,12 @@ private fun HomeScreen(onConnect: () -> Unit, onServers: () -> Unit) {
         ) {
             Box(Modifier.size(7.dp).background(Color(0xFF64748B), CircleShape))
             Spacer(Modifier.width(8.dp))
-            Text("Setup required", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Text(connectionStatus, color = if (isConnected) Cyan else Muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(10.dp))
-        Text("Your connection is not protected", color = White, fontSize = 13.sp)
+        Text(if (isConnected) "WireGuard tunnel is active" else "Your connection is not protected", color = White, fontSize = 13.sp)
         Spacer(Modifier.weight(1f))
-        OrbitPowerButton(onClick = onConnect)
+        OrbitPowerButton(isConnected = isConnected, onClick = onConnect)
         Spacer(Modifier.weight(1f))
         ServerQuickCard(onClick = onServers)
         Spacer(Modifier.height(13.dp))
@@ -245,7 +277,7 @@ private fun BrandMark() {
 }
 
 @Composable
-private fun OrbitPowerButton(onClick: () -> Unit) {
+private fun OrbitPowerButton(isConnected: Boolean, onClick: () -> Unit) {
     val transition = rememberInfiniteTransition(label = "orbit")
     val rotation by transition.animateFloat(
         initialValue = 0f,
@@ -294,7 +326,7 @@ private fun OrbitPowerButton(onClick: () -> Unit) {
         ) {
             Icon(Icons.Outlined.Shield, contentDescription = null, tint = Cyan, modifier = Modifier.size(42.dp))
             Spacer(Modifier.height(7.dp))
-            Text("CONNECT", color = White, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+            Text(if (isConnected) "DISCONNECT" else "CONNECT", color = White, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
         }
     }
 }
@@ -374,13 +406,26 @@ private fun ServersScreen() {
 }
 
 @Composable
-private fun SettingsScreen(onExportLogs: () -> Unit) {
+private fun SettingsScreen(profileReady: Boolean, connectionStatus: String, onImportProfile: () -> Unit, onExportLogs: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 20.dp)) {
         Text("Settings", color = White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
         Text("Privacy and application preferences", color = Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 5.dp, bottom = 22.dp))
         SettingsRow(Icons.Outlined.Shield, "VPN protocol", "WireGuard (planned)")
         SettingsRow(Icons.Outlined.Speed, "Connection profile", "Not configured")
         SettingsRow(Icons.Outlined.Tune, "Security options", "Available after tunnel integration")
+        SettingsRow(Icons.Outlined.Shield, "WireGuard profile", if (profileReady) "Imported in private app storage" else "Not imported")
+        SettingsRow(Icons.Outlined.Settings, "Connection", connectionStatus)
+        Button(
+            onClick = onImportProfile,
+            modifier = Modifier.fillMaxWidth().height(54.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF123344), contentColor = Cyan),
+            shape = RoundedCornerShape(15.dp)
+        ) {
+            Icon(Icons.Outlined.FileDownload, contentDescription = null)
+            Spacer(Modifier.width(10.dp))
+            Text("Import WireGuard profile", fontWeight = FontWeight.SemiBold)
+        }
+        Spacer(Modifier.height(8.dp))
         SettingsRow(Icons.Outlined.Settings, "App version", "0.1.0 • Foundation build")
         Spacer(Modifier.height(8.dp))
         Button(
