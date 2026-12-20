@@ -118,12 +118,27 @@ private fun MilkyWayApp() {
                 ) {
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         when (selectedTab) {
-                            AppTab.HOME -> HomeScreen(onConnect = { showSetupDialog = true }, onServers = { selectedTab = AppTab.SERVERS })
+                            AppTab.HOME -> HomeScreen(
+                                onConnect = {
+                                    AppLogger.info(context, "Home", "Connect tapped; VPN profile is not configured")
+                                    showSetupDialog = true
+                                },
+                                onServers = {
+                                    AppLogger.info(context, "Navigation", "Opened Servers screen")
+                                    selectedTab = AppTab.SERVERS
+                                }
+                            )
                             AppTab.SERVERS -> ServersScreen()
-                            AppTab.SETTINGS -> SettingsScreen(onExportLogs = { exportLogs.launch("milkyway-vpn-diagnostics.txt") })
+                            AppTab.SETTINGS -> SettingsScreen(onExportLogs = {
+                                AppLogger.info(context, "Diagnostics", "User requested diagnostic log export")
+                                exportLogs.launch("milkyway-vpn-diagnostics.txt")
+                            })
                         }
                     }
-                    BottomNavigation(selectedTab = selectedTab, onSelect = { selectedTab = it })
+                    BottomNavigation(selectedTab = selectedTab, onSelect = {
+                        AppLogger.info(context, "Navigation", "Selected tab: $it")
+                        selectedTab = it
+                    })
                 }
                 if (showSetupDialog) {
                     AlertDialog(
