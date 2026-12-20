@@ -26,10 +26,10 @@ object AppLogger {
         if (initialized) return
         initialized = true
         info(context, "AppLogger", "Diagnostics initialized")
-        info(context, "Device", "Android \${Build.VERSION.SDK_INT}; \${Build.MANUFACTURER} \${Build.MODEL}")
+        info(context, "Device", "Android ${Build.VERSION.SDK_INT}; ${Build.MANUFACTURER} ${Build.MODEL}")
         val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
-            log(context, "FATAL", "UncaughtException", "Uncaught exception on thread \${thread.name}", error)
+            log(context, "FATAL", "UncaughtException", "Uncaught exception on thread ${thread.name}", error)
             previousHandler?.uncaughtException(thread, error)
         }
     }
@@ -54,7 +54,7 @@ object AppLogger {
             val stack = error?.let {
                 StringWriter().also { writer -> it.printStackTrace(PrintWriter(writer)) }.toString()
             }.orEmpty()
-            file.appendText("$timestamp [$level] [$tag] $message\${if (stack.isNotBlank()) "\n$stack" else ""}\n")
+            file.appendText("$timestamp [$level] [$tag] $message${if (stack.isNotBlank()) "\n$stack" else ""}\n")
         }
     }
 
@@ -64,10 +64,10 @@ object AppLogger {
         val previous = File(directory, BACKUP_FILE)
         val header = buildString {
             appendLine("MilkyWay VPN diagnostic export")
-            appendLine("Exported: \${SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.US).format(Date())}")
-            appendLine("App version: \${runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "unknown"}")
-            appendLine("Android API: \${Build.VERSION.SDK_INT}")
-            appendLine("Device: \${Build.MANUFACTURER} \${Build.MODEL}")
+            appendLine("Exported: ${SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.US).format(Date())}")
+            appendLine("App version: ${runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "unknown"}")
+            appendLine("Android API: ${Build.VERSION.SDK_INT}")
+            appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine("Privacy: app diagnostic events only; VPN private keys and tunnel configuration are not intentionally recorded.")
             appendLine("------------------------------------------------------------")
         }
