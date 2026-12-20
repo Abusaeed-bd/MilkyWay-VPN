@@ -10,6 +10,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -87,7 +89,7 @@ private fun MilkyWayApp() {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(0.dp)
+                        
                 ) {
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         when (selectedTab) {
@@ -198,7 +200,7 @@ private fun BrandMark() {
             .border(1.dp, Cyan.copy(alpha = .25f), RoundedCornerShape(14.dp)),
         contentAlignment = Alignment.Center
     ) {
-        Icon(Icons.Outlined.Shield, contentDescription = "MilkyWay VPN", tint = Cyan, modifier = Modifier.size(27.dp))
+        Image(painter = painterResource(R.drawable.milkyway_logo), contentDescription = "MilkyWay VPN", modifier = Modifier.size(44.dp))
     }
 }
 
