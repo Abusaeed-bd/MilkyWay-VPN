@@ -52,3 +52,11 @@ The roadmap is milestone-based. A milestone is complete only when its acceptance
 
 ## Deferred
 - Multi-server selection, accounts, backend, payments, subscription, iOS, Windows, public VPN service.
+
+
+## Implementation update — 2026-12-20
+
+- The Android Compose foundation and approved Galaxy + Shield branding are committed.
+- The official WireGuard Android tunnel AAR (com.wireguard.android:tunnel:1.0.20260102) has been added as the planned userspace backend, with Java library desugaring enabled.
+- The library VPN service is registered in the app manifest.
+- This is integration groundwork only: no client profile or production server is provisioned, and the app must not report a successful connection until the backend confirms an active tunnel.
