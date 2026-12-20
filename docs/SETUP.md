@@ -13,7 +13,7 @@ The Android project shell is initialized in `android/`. It uses Kotlin, Jetpack 
 - Git.
 - Optional: Ubuntu LTS VPS for later WireGuard server testing.
 
-The project currently pins Android Gradle Plugin 8.13.2, Kotlin 2.2.20, Compose BOM 2026.11.01, and Java 17. These are fixed versions, not dynamic version ranges.
+The project currently pins Android Gradle Plugin 8.13.2, Kotlin 2.2.20, Compose BOM 2025.12.00, and Java 17. These are fixed versions, not dynamic version ranges.
 
 ## Clone and open
 
