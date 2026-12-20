@@ -8,7 +8,7 @@ This directory contains the MilkyWay VPN Android application.
 - Jetpack Compose + Material 3
 - Android Gradle Plugin 8.13.2
 - Kotlin 2.2.20
-- Compose BOM 2026.11.01
+- Compose BOM 2025.12.00
 - JDK 17 / Gradle 8.13
 
 ## Current milestone
