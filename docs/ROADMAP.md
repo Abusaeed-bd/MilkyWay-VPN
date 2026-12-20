@@ -10,11 +10,11 @@ The roadmap is milestone-based. A milestone is complete only when its acceptance
 - [ ] Add project owner/copyright details where appropriate.
 
 ## M1 — Android project shell
-- [ ] Create Android Studio project (Kotlin, Compose, Gradle Kotlin DSL).
-- [ ] Set package/application ID.
-- [ ] Add app theme, launcher icon, and navigation.
-- [ ] Add basic Home and Settings screens.
-- [ ] Add Gradle wrapper and verify local debug build.
+- [x] Create Android project shell (Kotlin, Compose, Gradle Kotlin DSL).
+- [x] Set package/application ID (`bd.abusaeed.milkywayvpn`).
+- [x] Add starter cosmic theme, vector launcher mark, and bottom navigation.
+- [x] Add Home, Servers, and Settings screens (UI foundation only).
+- [ ] Add Gradle wrapper and verify a debug build on Android Studio / CI.
 
 **Exit criteria:** app builds and launches on a physical Android device; no VPN connection is claimed yet.
 
