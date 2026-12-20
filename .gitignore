@@ -1,0 +1,32 @@
+# Gradle / Android
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.cxx/
+.externalNativeBuild/
+captures/
+.navigation/
+
+# Android signing material
+*.jks
+*.keystore
+keystore.properties
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.conf
+*.conf.bak
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
